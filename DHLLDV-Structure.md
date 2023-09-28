@@ -1,10 +1,14 @@
+This is the structure of the DHLLDV project. The lowest levels (Framework and Utils) are pure Python code. The classes (Slurry, Pipe, Pump, Driver, Pipeline) also require scikit.optimize. The top level is the viewer, that also depends on the Bokeh visualization framework and Openpyxl to read/write Excel files.
+
 ```mermaid
 classDiagram
 
+    note for DHLLDV_Viewer "Python, Scipy, Bokeh, Openpyxl"
+    DHLLDV_Viewer --> Pipeline : Python, Scipy.optimize
     Pipeline --> Pipe
     Pipeline --> Slurry
     Pipeline --> Pump
-    Slurry --> DHLLDV_framework
+    Slurry --> DHLLDV_framework : Pure Python
     Slurry --> DHLLDV_Utils
     Pump --> DHLLDV_Utils
     Pump --> Driver
@@ -15,6 +19,14 @@ classDiagram
     homogeneous --> DHLLDV_constants
     heterogeneous --> DHLLDV_constants
     stratified --> DHLLDV_constants
+
+    class DHLLDV_Viewer{
+        SlurryTab
+        PipelineTab
+        unit_conv
+        open_from_excel()
+        write_to_excel()
+    }
 
     class Pipeline{
         name
