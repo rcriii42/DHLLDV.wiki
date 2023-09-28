@@ -4,11 +4,11 @@ This is the structure of the DHLLDV project. The lowest levels (Framework and Ut
 classDiagram
 
     note for DHLLDV_Viewer "Python, Scipy, Bokeh, Openpyxl"
-    DHLLDV_Viewer --> Pipeline : Python, Scipy.optimize
+    DHLLDV_Viewer --> Pipeline : Python, Scipy.optimize, SI Units
     Pipeline --> Pipe
     Pipeline --> Slurry
     Pipeline --> Pump
-    Slurry --> DHLLDV_framework : Pure Python
+    Slurry --> DHLLDV_framework : Pure Python, SI Units
     Slurry --> DHLLDV_Utils
     Pump --> DHLLDV_Utils
     Pump --> Driver
