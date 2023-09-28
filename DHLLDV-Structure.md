@@ -101,7 +101,7 @@ classDiagram
         slip_ratio()
         Cvs_from_Cvt()
         Cvt_Erhg()
-        Cvt_regime
+        Cvt_regime()
         Erhg_graded()
     }  
 
